@@ -1,0 +1,40 @@
+# ========================
+# REGOLE DI SICUREZZA
+# ========================
+# MAI pushare le credenziali!
+.env
+.env.*
+!.env.example
+
+# ========================
+# AMBIENTI VIRTUALI (VENV)
+# ========================
+venv/
+.venv/
+env/
+.env/
+
+# ========================
+# CACHE E FILE COMPILATI PYTHON
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ========================
+# TOOL E LINTER
+# ========================
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ========================
+# FILE DI SISTEMA E IDE
+# ========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
