@@ -1,8 +1,8 @@
+from app.controllers.auth_controller import auth_bp
 from flask import Flask
 import os
 
 from src.config import config
-from src.database import db
 
 
 def create_app():
@@ -12,7 +12,7 @@ def create_app():
     env = os.getenv("FLASK_ENV", "development")
     app.config.from_object(config[env])
 
-    # Inizializza SQLAlchemy
-    db.init_app(app)
+    # Registra blueprint
+    app.register_blueprint(auth_bp)
 
     return app

@@ -9,7 +9,8 @@ os.environ["DATABASE_URL"] = "sqlite:///:memory:"
 
 import pytest
 from src.app import create_app
-from src.database import db
+from src.database import base, engine
+from src import models  # noqa: F401
 
 @pytest.fixture
 def app():
@@ -17,10 +18,10 @@ def app():
     app = create_app()
 
     with app.app_context():
-        db.create_all()
+        base.metadata.drop_all(bind=engine)
+        base.metadata.create_all(bind=engine)
         yield app
-        db.session.remove()
-        db.drop_all()
+        base.metadata.drop_all(bind=engine)
 
 @pytest.fixture
 def client(app):
